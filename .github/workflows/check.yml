@@ -11,7 +11,10 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
       - run: bash tools/tests/meta-check-test.sh
+      - if: github.event_name != 'push'
+        run: python tools/meta-check.py origin/main HEAD
       - uses: actions/setup-dotnet@v6
         with: { dotnet-version: 9.0.x }
       - run: dotnet test ViceEconomy.Tests --nologo --logger "console;verbosity=normal"
