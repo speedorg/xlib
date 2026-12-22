@@ -1,5 +1,14 @@
+# Only code reaches the reviewer: no .meta, JSON, YAML, project or workflow files.
 reviews:
   profile: chill
   poem: false
+  sequence_diagrams: false
+  path_filters: ["**/*.cs"]
+  path_instructions:
+    - path: "Packages/**/*.cs"
+      instructions: >-
+        Shared game rules, compiled by Unity and by plain .NET (C# 9, netstandard2.1). No UnityEngine types, no clocks,
+        no floating point for money. Report bugs a player or the server would hit; skip style.
   auto_review:
     enabled: true
+    auto_incremental_review: false   # one review per pull request; ask for another with a comment
