@@ -1,0 +1,7 @@
+{
+  "name": "com.vice.economy",
+  "version": "0.1.0",
+  "displayName": "Vice Economy",
+  "description": "Engine-free economy rules (VicePlan reviews/2026-12-19/business: spec v3 + v4 patch). The same sources compile headless in ViceEconomy/.",
+  "unity": "7000.0"
+}

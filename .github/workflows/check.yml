@@ -1,0 +1,18 @@
+name: check
+on:
+  pull_request:
+  merge_group:
+  push: { branches: [main] }
+permissions: { contents: read }
+concurrency: { group: "check-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tools/tests/meta-check-test.sh
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 9.0.x }
+      - run: dotnet test ViceEconomy.Tests --nologo --logger "console;verbosity=normal"
+        working-directory: ViceEconomy
