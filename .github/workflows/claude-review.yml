@@ -1,0 +1,30 @@
+name: claude-review
+on:
+  pull_request:
+    types: [opened, ready_for_review, reopened]   # not on every push: one review per pull request
+    paths: ["**/*.cs"]
+jobs:
+  review:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: { contents: read, pull-requests: write, issues: read, id-token: write }
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          # The stock code-review plugin skips small pull requests and any bug that depends on input or state.
+          prompt: |
+            Review pull request ${{ github.event.pull_request.number }} of ${{ github.repository }}.
+            Read the change with: git diff origin/${{ github.base_ref }}...HEAD -- '*.cs'
+            Open the surrounding code where you need it, and compare with sibling code that already does the same job.
+            Report only bugs a player or the server would hit: wrong results, money or items created or lost, missing
+            checks the siblings have, state that goes stale, crashes. No style, no praise, no guesses.
+            Put each bug on its line with the inline comment tool, in two or three sentences: what goes wrong, with an
+            example, and the fix. If there are none, say so in one pull request comment with gh pr comment.
+          claude_args: >-
+            --model opus --max-turns 40
+            --allowedTools "mcp__github_inline_comment__create_inline_comment,Read,Grep,Glob,Bash(git diff:*),Bash(git log:*),Bash(git show:*),Bash(gh pr comment:*),Bash(gh pr view:*)"
