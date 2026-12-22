@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Vice.Economy
 {
     /// Where a posting lands: a player's wallet, or the source account money comes from (an employer, a shop).
-    public enum AccountKind : byte { Wallet = 1, EmploymentSource = 2 }
+    public enum AccountKind : byte { Wallet = 1, EmploymentSource = 2, ShopSink = 3 }
 
     public readonly struct Posting
     {
