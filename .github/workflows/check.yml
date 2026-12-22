@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: bash tools/tests/meta-check-test.sh
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with: { dotnet-version: 9.0.x }
       - run: dotnet test ViceEconomy.Tests --nologo --logger "console;verbosity=normal"
         working-directory: ViceEconomy
